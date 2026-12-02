@@ -3,53 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>POWER GUARD – Complete Smart Home Electricity Management System</title>
+  <title>POWER GUARD – Smart Home Electricity Management</title>
   <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    body { margin: 0; background: #0f172a; color: #f8fafc; line-height: 1.5; }
-    header { background: linear-gradient(135deg, #1e293b, #0f172a); padding: 32px 20px; text-align: center; border-bottom: 1px solid #334155; }
-    header h1 { margin: 0; font-size: 2.2rem; color: #38bdf8; }
-    header p { max-width: 700px; margin: 8px auto 18px; color: #cbd5e1; font-size: 0.95rem; }
-    .btn { display: inline-block; padding: 10px 18px; margin: 4px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; cursor: pointer; border: none; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; }
+    header { background: #1e293b; padding: 28px 20px; text-align: center; border-bottom: 1px solid #334155; }
+    header h1 { margin: 0; color: #38bdf8; }
+    .btn { display: inline-block; padding: 10px 16px; margin: 6px 4px; border-radius: 8px; text-decoration: none; font-weight: 600; cursor: pointer; border: none; }
     .btn-primary { background: #38bdf8; color: #0f172a; }
-    .btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid #475569; }
+    .btn-secondary { background: #0f172a; color: #f8fafc; border: 1px solid #475569; }
     .btn-green { background: #22c55e; color: #052e16; font-weight: 700; }
-    .btn-red { background: #ef4444; color: #fff; padding: 6px 10px; font-size: 0.8rem; }
-    .container { max-width: 1020px; margin: 24px auto; padding: 0 20px; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .tab { padding: 10px 16px; background: #1e293b; border: 1px solid #334155; border-radius: 8px; color: #cbd5e1; cursor: pointer; font-weight: 600; }
-    .tab.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 22px; margin-bottom: 20px; display: none; }
+    .btn-red { background: #ef4444; color: #fff; padding: 5px 10px; font-size: 0.8rem; }
+    .container { max-width: 1000px; margin: 20px auto; padding: 0 16px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab { padding: 10px 14px; background: #1e293b; border: 1px solid #334155; border-radius: 8px; color: #cbd5e1; cursor: pointer; font-weight: 600; }
+    .tab.active { background: #38bdf8; color: #0f172a; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; display: none; }
     .card.active { display: block; }
-    h2 { color: #38bdf8; margin-top: 0; font-size: 1.35rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
-    label { display: block; font-size: 0.85rem; color: #94a3b8; margin-bottom: 5px; }
-    input, select { width: 100%; padding: 9px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; }
-    table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.92rem; }
-    th, td { padding: 10px; text-align: left; border-bottom: 1px solid #334155; }
+    h2 { color: #38bdf8; margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.85rem; color: #94a3b8; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.9rem; }
+    th, td { padding: 9px; text-align: left; border-bottom: 1px solid #334155; }
     th { color: #38bdf8; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 18px; }
-    .stat { background: #0f172a; padding: 14px; border-radius: 8px; border: 1px solid #334155; text-align: center; }
-    .stat span { display: block; font-size: 1.35rem; font-weight: 700; color: #38bdf8; margin-top: 4px; }
-    .alert { margin-top: 14px; padding: 12px; border-radius: 8px; font-weight: 600; }
-    .ok { background: #064e3b; color: #a7f3d0; border: 1px solid #10b981; }
-    .warn { background: #78350f; color: #fde68a; border: 1px solid #f59e0b; }
-    .danger { background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; }
-    footer { text-align: center; padding: 20px; color: #64748b; font-size: 0.85rem; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .stat { background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155; text-align: center; }
+    .stat span { display: block; font-size: 1.25rem; font-weight: 700; color: #38bdf8; margin-top: 4px; }
+    .alert { margin-top: 14px; padding: 10px; border-radius: 8px; font-weight: 600; }
+    .ok { background: #064e3b; color: #a7f3d0; }
+    .warn { background: #78350f; color: #fde68a; }
+    .danger { background: #7f1d1d; color: #fecaca; }
+    footer { text-align: center; padding: 18px; color: #64748b; font-size: 0.85rem; }
   </style>
 </head>
 <body>
   <header>
     <h1>⚡ POWER GUARD</h1>
-    <p>Complete Smart Home Electricity Monitoring, Multi-Appliance Management, AED Bill Estimation &amp; Alert System</p>
-    <a class="btn btn-primary" href="https://github.com" target="_blank">📦 Download Full Java Desktop App (.JAR v1.0.0)</a>
-    <a class="btn btn-secondary" href="https://github.com" target="_blank">💻 View All 21 Java Classes on GitHub</a>
+    <p>Smart Home Electricity Monitoring, Multi-Appliance Management, AED Bill Estimation &amp; Alert System</p>
+    <a class="btn btn-primary" href="https://github.com" target="_blank">📦 Download Full Java App (.JAR)</a>
+    <a class="btn btn-secondary" href="https://github.com" target="_blank">💻 View 21 Java Classes on GitHub</a>
   </header>
 
   <div class="container">
     <div class="tabs">
       <button class="tab active" onclick="showTab('dashboard', this)">🏠 Home &amp; Appliances</button>
-      <button class="tab" onclick="showTab('calculator', this)">🧮 Quick Calculator &amp; Bill</button>
+      <button class="tab" onclick="showTab('calculator', this)">🧮 Quick Calculator</button>
       <button class="tab" onclick="showTab('history', this)">📊 Consumption Report</button>
       <button class="tab" onclick="showTab('profile', this)">👤 User &amp; Limit Settings</button>
     </div>
@@ -67,16 +66,14 @@
           </select>
         </div>
         <div><label>Appliance Name</label><input id="appName" value="Living Room AC" /></div>
-        <div><label>Power (Watts)</label><input type="number" id="appWatts" value="1500" min="1" /></div>
-        <div><label>Daily Usage (Hours)</label><input type="number" id="appHours" value="6" min="0.1" max="24" step="0.5" /></div>
+        <div><label>Power (Watts)</label><input type="number" id="appWatts" value="1500" /></div>
+        <div><label>Daily Usage (Hours)</label><input type="number" id="appHours" value="6" step="0.5" /></div>
       </div>
-      <button class="btn btn-green" style="margin-top:14px;" onclick="addAppliance()">+ Add Appliance to Home</button>
-
+      <button class="btn btn-green" style="margin-top:12px;" onclick="addAppliance()">+ Add Appliance to Home</button>
       <table>
-        <thead><tr><th>Type</th><th>Name</th><th>Watts</th><th>Hours/Day</th><th>Daily kWh</th><th>Monthly kWh</th><th>Action</th></tr></thead>
+        <thead><tr><th>Type</th><th>Name</th><th>Watts</th><th>Hrs/Day</th><th>Daily kWh</th><th>Monthly kWh</th><th>Action</th></tr></thead>
         <tbody id="appTable"></tbody>
       </table>
-
       <div class="stats">
         <div class="stat">Total Daily Usage<span id="totDaily">0.00 kWh</span></div>
         <div class="stat">Total Monthly Usage<span id="totMonthly">0.00 kWh</span></div>
@@ -86,13 +83,13 @@
     </div>
 
     <div id="calculator" class="card">
-      <h2>🧮 Single Appliance Bill &amp; Alert Simulator</h2>
+      <h2>🧮 Single Appliance Bill Simulator</h2>
       <div class="grid">
-        <div><label>Power Rating (Watts)</label><input type="number" id="cWatts" value="1500" /></div>
-        <div><label>Daily Usage (Hours)</label><input type="number" id="cHours" value="5" step="0.5" /></div>
-        <div><label>Rate (AED / kWh)</label><input type="number" id="cRate" value="0.30" step="0.01" /></div>
+        <div><label>Watts</label><input type="number" id="cWatts" value="1500" /></div>
+        <div><label>Hours/Day</label><input type="number" id="cHours" value="5" step="0.5" /></div>
+        <div><label>Rate (AED/kWh)</label><input type="number" id="cRate" value="0.30" step="0.01" /></div>
       </div>
-      <button class="btn btn-green" style="margin-top:14px;" onclick="calcSingle()">Calculate Bill</button>
+      <button class="btn btn-green" style="margin-top:12px;" onclick="calcSingle()">Calculate Bill</button>
       <div class="stats">
         <div class="stat">Daily kWh<span id="sDaily">7.50 kWh</span></div>
         <div class="stat">Monthly kWh<span id="sMonthly">225.00 kWh</span></div>
@@ -101,11 +98,10 @@
     </div>
 
     <div id="history" class="card">
-      <h2>📊 Monthly Consumption &amp; Record Summary</h2>
-      <p style="color:#94a3b8;">Simulates <code>ConsumptionRecord</code> and <code>ReportFrame</code> output from your Java application.</p>
-      <button class="btn btn-primary" onclick="saveRecord()">💾 Save Current Snapshot to Report</button>
+      <h2>📊 Monthly Consumption Report</h2>
+      <button class="btn btn-primary" onclick="saveRecord()">💾 Save Current Snapshot</button>
       <table>
-        <thead><tr><th>Date</th><th>Appliances Active</th><th>Monthly kWh</th><th>Estimated Bill</th><th>Alert Status</th></tr></thead>
+        <thead><tr><th>Date</th><th>Appliances</th><th>Monthly kWh</th><th>Estimated Bill</th><th>Alert Status</th></tr></thead>
         <tbody id="repTable"></tbody>
       </table>
     </div>
@@ -115,156 +111,62 @@
       <div class="grid">
         <div><label>Homeowner Name</label><input id="uName" value="Sharanya" /></div>
         <div><label>Monthly kWh Limit</label><input type="number" id="uLimit" value="350" /></div>
-        <div><label>DEWA / UAE Tariff (AED/kWh)</label><input type="number" id="uRate" value="0.30" step="0.01" /></div>
+        <div><label>DEWA Tariff (AED/kWh)</label><input type="number" id="uRate" value="0.30" step="0.01" /></div>
       </div>
-      <button class="btn btn-green" style="margin-top:14px;" onclick="saveSettings()">Save Settings</button>
+      <button class="btn btn-green" style="margin-top:12px;" onclick="saveSettings()">Save Settings</button>
     </div>
   </div>
-
-  <footer>POWER GUARD – Complete Object-Oriented Programming (Java) Project | Sharanya0528/POWER-GUARD</footer>
+  <footer>POWER GUARD – OOP Java Project | Sharanya0528/POWER-GUARD</footer>
 
   <script>
-    let appliances = [
+    let apps = [
       { type: 'AC', name: 'Bedroom AC', watts: 1500, hours: 5 },
       { type: 'Fan', name: 'Living Room Fan', watts: 75, hours: 10 },
       { type: 'Television', name: 'Smart TV', watts: 120, hours: 4 }
     ];
     let records = [];
+    const $ = id => document.getElementById(id);
 
     function showTab(id, el) {
-      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      el.classList.add('active');
+      document.querySelectorAll('.card, .tab').forEach(x => x.classList.remove('active'));
+      $(id).classList.add('active'); el.classList.add('active');
     }
-
     function syncType() {
-      const [type, defaultWatts] = document.getElementById('appType').value.split('|');
-      document.getElementById('appWatts').value = defaultWatts;
-      const names = { AC: 'Living Room AC', Fan: 'Ceiling Fan', Television: 'Smart TV', Custom: 'Home Appliance' };
-      document.getElementById('appName').value = names[type] || 'Appliance';
+      const [t, w] = $('appType').value.split('|');
+      $('appWatts').value = w;
+      $('appName').value = { AC: 'Living Room AC', Fan: 'Ceiling Fan', Television: 'Smart TV', Custom: 'Home Appliance' }[t];
     }
-
     function addAppliance() {
-      const type = document.getElementById('appType').value.split('|')[0];
-      const name = document.getElementById('appName').value.trim();
-      const watts = parseFloat(document.getElementById('appWatts').value);
-      const hours = parseFloat(document.getElementById('appHours').value);
-
-      if (!name || isNaN(watts) || watts <= 0 || isNaN(hours) || hours <= 0 || hours > 24) {
-        alert('Please enter a valid name, watts (> 0), and daily hours (0.1 to 24).');
-        return;
-      }
-
-      appliances.push({ type, name, watts, hours });
-      render();
+      const type = $('appType').value.split('|')[0], name = $('appName').value.trim();
+      const watts = +$('appWatts').value, hours = +$('appHours').value;
+      if (!name || watts <= 0 || hours <= 0 || hours > 24) return alert('Enter valid name, watts (>0), and hours (0.1–24).');
+      apps.push({ type, name, watts, hours }); render();
     }
-
-    function removeAppliance(index) {
-      appliances.splice(index, 1);
-      render();
+    function removeApp(i) { apps.splice(i, 1); render(); }
+    function getStats() {
+      const limit = +$('uLimit').value || 350, rate = +$('uRate').value || 0.30;
+      const d = apps.reduce((s, a) => s + (a.watts * a.hours) / 1000, 0), m = d * 30, bill = m * rate;
+      let status = 'NORMAL (Within Monthly Limit)', cls = 'alert ok';
+      if (m > limit) { status = `ALERT: Exceeded ${limit} kWh limit by ${(m - limit).toFixed(2)} kWh!`; cls = 'alert danger'; }
+      else if (m >= limit * 0.8) { status = `WARNING: Reached ${Math.round((m / limit) * 100)}% of ${limit} kWh limit.`; cls = 'alert warn'; }
+      return { d, m, bill, status, cls };
     }
-
-    function getStatus() {
-      const limit = parseFloat(document.getElementById('uLimit').value) || 350;
-      const rate = parseFloat(document.getElementById('uRate').value) || 0.30;
-      let totDaily = 0;
-
-      appliances.forEach(a => {
-        totDaily += (a.watts * a.hours) / 1000;
-      });
-
-      const totMonthly = totDaily * 30;
-      const totBill = totMonthly * rate;
-
-      let statusText = 'NORMAL (Within Monthly Limit)';
-      let alertClass = 'alert ok';
-      if (totMonthly > limit) {
-        statusText = `ALERT: Exceeded ${limit} kWh limit by ${(totMonthly - limit).toFixed(2)} kWh!`;
-        alertClass = 'alert danger';
-      } else if (totMonthly >= limit * 0.8) {
-        statusText = `WARNING: Reached ${((totMonthly / limit) * 100).toFixed(0)}% of your ${limit} kWh limit.`;
-        alertClass = 'alert warn';
-      }
-
-      return { totDaily, totMonthly, totBill, statusText, alertClass };
-    }
-
     function render() {
-      const tbody = document.getElementById('appTable');
-      tbody.innerHTML = '';
-
-      appliances.forEach((a, idx) => {
-        const dailyKwh = (a.watts * a.hours) / 1000;
-        const monthlyKwh = dailyKwh * 30;
-        tbody.innerHTML += `
-          <tr>
-            <td><strong>${a.type}</strong></td>
-            <td>${a.name}</td>
-            <td>${a.watts} W</td>
-            <td>${a.hours} hrs</td>
-            <td>${dailyKwh.toFixed(2)} kWh</td>
-            <td>${monthlyKwh.toFixed(2)} kWh</td>
-            <td><button class="btn btn-red" onclick="removeAppliance(${idx})">Remove</button></td>
-          </tr>
-        `;
-      });
-
-      const { totDaily, totMonthly, totBill, statusText, alertClass } = getStatus();
-      document.getElementById('totDaily').textContent = `${totDaily.toFixed(2)} kWh`;
-      document.getElementById('totMonthly').textContent = `${totMonthly.toFixed(2)} kWh`;
-      document.getElementById('totBill').textContent = `AED ${totBill.toFixed(2)}`;
-
-      const alertBox = document.getElementById('homeAlert');
-      alertBox.className = alertClass;
-      alertBox.textContent = statusText;
+      $('appTable').innerHTML = apps.map((a, i) => {
+        const d = (a.watts * a.hours) / 1000;
+        return `<tr><td><b>${a.type}</b></td><td>${a.name}</td><td>${a.watts}W</td><td>${a.hours}h</td><td>${d.toFixed(2)}</td><td>${(d*30).toFixed(2)}</td><td><button class="btn btn-red" onclick="removeApp(${i})">Remove</button></td></tr>`;
+      }).join('');
+      const { d, m, bill, status, cls } = getStats();
+      $('totDaily').textContent = d.toFixed(2) + ' kWh';
+      $('totMonthly').textContent = m.toFixed(2) + ' kWh';
+      $('totBill').textContent = 'AED ' + bill.toFixed(2);
+      $('homeAlert').className = cls; $('homeAlert').textContent = status;
     }
-
     function calcSingle() {
-      const watts = parseFloat(document.getElementById('cWatts').value) || 0;
-      const hours = parseFloat(document.getElementById('cHours').value) || 0;
-      const rate = parseFloat(document.getElementById('cRate').value) || 0.30;
-
-      const daily = (watts * hours) / 1000;
-      const monthly = daily * 30;
-      const bill = monthly * rate;
-
-      document.getElementById('sDaily').textContent = `${daily.toFixed(2)} kWh`;
-      document.getElementById('sMonthly').textContent = `${monthly.toFixed(2)} kWh`;
-      document.getElementById('sBill').textContent = `AED ${bill.toFixed(2)}`;
+      const d = ((+$('cWatts').value || 0) * (+$('cHours').value || 0)) / 1000, m = d * 30;
+      $('sDaily').textContent = d.toFixed(2) + ' kWh';
+      $('sMonthly').textContent = m.toFixed(2) + ' kWh';
+      $('sBill').textContent = 'AED ' + (m * (+$('cRate').value || 0.30)).toFixed(2);
     }
-
     function saveRecord() {
-      const { totMonthly, totBill, statusText } = getStatus();
-      const dateStr = new Date().toLocaleDateString();
-      records.push({
-        date: dateStr,
-        count: appliances.length,
-        monthly: totMonthly.toFixed(2),
-        bill: totBill.toFixed(2),
-        status: statusText
-      });
-
-      const repTable = document.getElementById('repTable');
-      repTable.innerHTML = records.map(r => `
-        <tr>
-          <td>${r.date}</td>
-          <td>${r.count}</td>
-          <td>${r.monthly} kWh</td>
-          <td>AED ${r.bill}</td>
-          <td>${r.status}</td>
-        </tr>
-      `).join('');
-    }
-
-    function saveSettings() {
-      const name = document.getElementById('uName').value.trim() || 'Homeowner';
-      document.getElementById('userBanner').textContent = `Welcome, ${name}`;
-      render();
-      alert('User profile and DEWA tariff settings saved!');
-    }
-
-    render();
-  </script>
-</body>
-</html>
+      const { m, bill, status } = getStats();
