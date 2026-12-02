@@ -1,1 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POWER GUARD – Smart Home Electricity Monitoring System</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; line-height: 1.6; }
+    header { background: linear-gradient(135deg, #1e293b, #0f172a); padding: 48px 20px; text-align: center; border-bottom: 1px solid #334155; }
+    header h1 { margin: 0; font-size: 2.5rem; color: #38bdf8; }
+    header p { max-width: 680px; margin: 12px auto 24px; color: #cbd5e1; }
+    .btn { display: inline-block; padding: 12px 22px; margin: 6px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    .btn-primary { background: #38bdf8; color: #0f172a; }
+    .btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid #475569; }
+    .container { max-width: 960px; margin: 32px auto; padding: 0 20px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+    h2 { color: #38bdf8; margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.9rem; color: #94a3b8; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 1rem; }
+    button.calc-btn { margin-top: 18px; width: 100%; padding: 14px; background: #22c55e; color: #052e16; border: none; border-radius: 8px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 20px; }
+    .stat { background: #0f172a; padding: 16px; border-radius: 8px; border: 1px solid #334155; text-align: center; }
+    .stat span { display: block; font-size: 1.4rem; font-weight: 700; color: #38bdf8; margin-top: 4px; }
+    .alert { margin-top: 16px; padding: 14px; border-radius: 8px; font-weight: 600; display: none; }
+    .alert-ok { background: #064e3b; color: #a7f3d0; border: 1px solid #10b981; }
+    .alert-warn { background: #78350f; color: #fde68a; border: 1px solid #f59e0b; }
+    .alert-danger { background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .feat-box { background: #0f172a; padding: 16px; border-radius: 8px; border: 1px solid #334155; }
+    footer { text-align: center; padding: 24px; color: #64748b; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚡ POWER GUARD</h1>
+    <p>Smart Home Electricity Monitoring, Appliance Management, AED Bill Estimation &amp; Usage Alert System built with Java OOP &amp; Swing.</p>
+    <a class="btn btn-primary" href="https://github.com">📦 Download Desktop App (.JAR v1.0.0)</a>
+    <a class="btn btn-secondary" href="https://github.com">💻 View Java Source Code</a>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>🌐 Interactive Electricity &amp; Bill Calculator</h2>
+      <p style="color:#94a3b8; margin-top:-8px;">Test POWER GUARD's core calculation engine, monthly limit tracking, and alert system directly in your browser.</p>
+      <div class="grid">
+        <div>
+          <label>Appliance</label>
+          <select id="appliance" onchange="setWatts()">
+            <option value="1500">Air Conditioner (1500 W)</option>
+            <option value="75">Ceiling Fan (75 W)</option>
+            <option value="120">Television (120 W)</option>
+            <option value="100">Custom Appliance</option>
+          </select>
+        </div>
+        <div>
+          <label>Power Rating (Watts)</label>
+          <input type="number" id="watts" value="1500" min="1" />
+        </div>
+        <div>
+          <label>Daily Usage (Hours/Day)</label>
+          <input type="number" id="hours" value="6" min="0.1" max="24" step="0.5" />
+        </div>
+        <div>
+          <label>Electricity Rate (AED / kWh)</label>
+          <input type="number" id="rate" value="0.30" min="0.01" step="0.01" />
+        </div>
+        <div>
+          <label>Monthly Usage Limit (kWh)</label>
+          <input type="number" id="limit" value="300" min="1" />
+        </div>
+      </div>
+      <button class="calc-btn" onclick="calculate()">Calculate Consumption &amp; Estimate Bill</button>
+
+      <div class="results">
+        <div class="stat">Daily Consumption<span id="dailyOut">0.00 kWh</span></div>
+        <div class="stat">Monthly Consumption<span id="monthlyOut">0.00 kWh</span></div>
+        <div class="stat">Estimated Monthly Bill<span id="billOut">AED 0.00</span></div>
+      </div>
+      <div id="alertBox" class="alert"></div>
+    </div>
+
+    <div class="card">
+      <h2>🧩 Object-Oriented Architecture</h2>
+      <div class="features">
+        <div class="feat-box"><strong>Inheritance &amp; Polymorphism</strong><br/>Abstract <code>Appliance</code> superclass extended by <code>AC</code>, <code>Fan</code>, and <code>Television</code>.</div>
+        <div class="feat-box"><strong>Interfaces &amp; Abstraction</strong><br/><code>ElectricityCalculator</code> interface implemented by <code>ElectricityMonitor</code> for daily/monthly kWh math.</div>
+        <div class="feat-box"><strong>Alerts &amp; Exception Handling</strong><br/><code>AlertManager</code> triggers 80% warning and 100% critical alerts with full input validation.</div>
+        <div class="feat-box"><strong>File Persistence &amp; GUI</strong><br/>Java Swing interface (<code>LoginFrame</code>, <code>CalculatorFrame</code>, <code>ReportFrame</code>) backed by <code>FileManager</code>.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>POWER GUARD – Object-Oriented Programming (Java) Project | GitHub: Sharanya0528/POWER-GUARD</footer>
+
+  <script>
+    function setWatts() {
+      document.getElementById('watts').value = document.getElementById('appliance').value;
+    }
+    function calculate() {
+      const watts = parseFloat(document.getElementById('watts').value);
+      const hours = parseFloat(document.getElementById('hours').value);
+      const rate = parseFloat(document.getElementById('rate').value);
+      const limit = parseFloat(document.getElementById('limit').value);
+      const box = document.getElementById('alertBox');
+
+      if (isNaN(watts) || watts <= 0 || isNaN(hours) || hours <= 0 || hours > 24 || isNaN(rate) || rate <= 0 || isNaN(limit) || limit <= 0) {
+        box.style.display = 'block';
+        box.className = 'alert alert-danger';
+        box.textContent = '⚠️ Input Validation Error: Please enter positive values (hours must be between 0.1 and 24).';
+        return;
+      }
+
+      const daily = (watts * hours) / 1000;
+      const monthly = daily * 30;
+      const bill = monthly * rate;
+      const pct = (monthly / limit) * 100;
+
+      document.getElementById('dailyOut').textContent = daily.toFixed(2) + ' kWh';
+      document.getElementById('monthlyOut').textContent = monthly.toFixed(2) + ' kWh';
+      document.getElementById('billOut').textContent = 'AED ' + bill.toFixed(2);
+
+      box.style.display = 'block';
+      if (pct >= 100) {
+        box.className = 'alert alert-danger';
+        box.textContent = `🚨 CRITICAL ALERT: Monthly limit exceeded! (${pct.toFixed(1)}% of ${limit} kWh limit used)`;
+      } else if (pct >= 80) {
+        box.className = 'alert alert-warn';
+        box.textContent = `⚠️ WARNING: You have reached ${pct.toFixed(1)}% of your ${limit} kWh monthly limit.`;
+      } else {
+        box.className = 'alert alert-ok';
+        box.textContent = `✅ NORMAL USAGE: ${pct.toFixed(1)}% of your ${limit} kWh monthly limit used.`;
+      }
+    }
+    calculate();
+  </script>
+</body>
+</html>
 
