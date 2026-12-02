@@ -180,3 +180,91 @@
       let statusText = 'NORMAL (Within Monthly Limit)';
       let alertClass = 'alert ok';
       if (totMonthly > limit) {
+        statusText = `ALERT: Exceeded ${limit} kWh limit by ${(totMonthly - limit).toFixed(2)} kWh!`;
+        alertClass = 'alert danger';
+      } else if (totMonthly >= limit * 0.8) {
+        statusText = `WARNING: Reached ${((totMonthly / limit) * 100).toFixed(0)}% of your ${limit} kWh limit.`;
+        alertClass = 'alert warn';
+      }
+
+      return { totDaily, totMonthly, totBill, statusText, alertClass };
+    }
+
+    function render() {
+      const tbody = document.getElementById('appTable');
+      tbody.innerHTML = '';
+
+      appliances.forEach((a, idx) => {
+        const dailyKwh = (a.watts * a.hours) / 1000;
+        const monthlyKwh = dailyKwh * 30;
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${a.type}</strong></td>
+            <td>${a.name}</td>
+            <td>${a.watts} W</td>
+            <td>${a.hours} hrs</td>
+            <td>${dailyKwh.toFixed(2)} kWh</td>
+            <td>${monthlyKwh.toFixed(2)} kWh</td>
+            <td><button class="btn btn-red" onclick="removeAppliance(${idx})">Remove</button></td>
+          </tr>
+        `;
+      });
+
+      const { totDaily, totMonthly, totBill, statusText, alertClass } = getStatus();
+      document.getElementById('totDaily').textContent = `${totDaily.toFixed(2)} kWh`;
+      document.getElementById('totMonthly').textContent = `${totMonthly.toFixed(2)} kWh`;
+      document.getElementById('totBill').textContent = `AED ${totBill.toFixed(2)}`;
+
+      const alertBox = document.getElementById('homeAlert');
+      alertBox.className = alertClass;
+      alertBox.textContent = statusText;
+    }
+
+    function calcSingle() {
+      const watts = parseFloat(document.getElementById('cWatts').value) || 0;
+      const hours = parseFloat(document.getElementById('cHours').value) || 0;
+      const rate = parseFloat(document.getElementById('cRate').value) || 0.30;
+
+      const daily = (watts * hours) / 1000;
+      const monthly = daily * 30;
+      const bill = monthly * rate;
+
+      document.getElementById('sDaily').textContent = `${daily.toFixed(2)} kWh`;
+      document.getElementById('sMonthly').textContent = `${monthly.toFixed(2)} kWh`;
+      document.getElementById('sBill').textContent = `AED ${bill.toFixed(2)}`;
+    }
+
+    function saveRecord() {
+      const { totMonthly, totBill, statusText } = getStatus();
+      const dateStr = new Date().toLocaleDateString();
+      records.push({
+        date: dateStr,
+        count: appliances.length,
+        monthly: totMonthly.toFixed(2),
+        bill: totBill.toFixed(2),
+        status: statusText
+      });
+
+      const repTable = document.getElementById('repTable');
+      repTable.innerHTML = records.map(r => `
+        <tr>
+          <td>${r.date}</td>
+          <td>${r.count}</td>
+          <td>${r.monthly} kWh</td>
+          <td>AED ${r.bill}</td>
+          <td>${r.status}</td>
+        </tr>
+      `).join('');
+    }
+
+    function saveSettings() {
+      const name = document.getElementById('uName').value.trim() || 'Homeowner';
+      document.getElementById('userBanner').textContent = `Welcome, ${name}`;
+      render();
+      alert('User profile and DEWA tariff settings saved!');
+    }
+
+    render();
+  </script>
+</body>
+</html>
