@@ -1,0 +1,2 @@
+Fan|living room fan|75.0|8.0
+Air Conditioner|bedroom Ac|1500.0|6.0
