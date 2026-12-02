@@ -42,8 +42,8 @@
   <header>
     <h1>⚡ POWER GUARD</h1>
     <p>Complete Smart Home Electricity Monitoring, Multi-Appliance Management, AED Bill Estimation &amp; Alert System</p>
-    <a class="btn btn-primary" href="https://github.com">📦 Download Full Java Desktop App (.JAR v1.0.0)</a>
-    <a class="btn btn-secondary" href="https://github.com">💻 View All 21 Java Classes on GitHub</a>
+    <a class="btn btn-primary" href="https://github.com" target="_blank">📦 Download Full Java Desktop App (.JAR v1.0.0)</a>
+    <a class="btn btn-secondary" href="https://github.com" target="_blank">💻 View All 21 Java Classes on GitHub</a>
   </header>
 
   <div class="container">
@@ -55,7 +55,7 @@
     </div>
 
     <div id="dashboard" class="card active">
-      <h2>🏠 Household Appliance Manager (<span id="userBanner">Welcome, Homeowner</span>)</h2>
+      <h2>🏠 Household Appliance Manager (<span id="userBanner">Welcome, Sharanya</span>)</h2>
       <div class="grid">
         <div>
           <label>Appliance Type (Inheritance)</label>
@@ -137,36 +137,46 @@
       document.getElementById(id).classList.add('active');
       el.classList.add('active');
     }
+
     function syncType() {
-      const [t, w] = document.getElementById('appType').value.split('|');
-      document.getElementById('appWatts').value = w;
-      document.getElementById('appName').value = t === 'Custom' ? 'Home Appliance' : 'Home ' + t;
+      const [type, defaultWatts] = document.getElementById('appType').value.split('|');
+      document.getElementById('appWatts').value = defaultWatts;
+      const names = { AC: 'Living Room AC', Fan: 'Ceiling Fan', Television: 'Smart TV', Custom: 'Home Appliance' };
+      document.getElementById('appName').value = names[type] || 'Appliance';
     }
+
     function addAppliance() {
       const type = document.getElementById('appType').value.split('|')[0];
-      const name = document.getElementById('appName').value || type;
+      const name = document.getElementById('appName').value.trim();
       const watts = parseFloat(document.getElementById('appWatts').value);
       const hours = parseFloat(document.getElementById('appHours').value);
-      if (isNaN(watts) || watts <= 0 || isNaN(hours) || hours <= 0 || hours > 24) {
-        alert('Invalid input! Enter positive watts and hours between 0.1 and 24.');
+
+      if (!name || isNaN(watts) || watts <= 0 || isNaN(hours) || hours <= 0 || hours > 24) {
+        alert('Please enter a valid name, watts (> 0), and daily hours (0.1 to 24).');
         return;
       }
+
       appliances.push({ type, name, watts, hours });
       render();
     }
-    function removeApp(i) { appliances.splice(i, 1); render(); }
-    function saveSettings() {
-      document.getElementById('userBanner').textContent = 'Welcome, ' + (document.getElementById('uName').value || 'User');
+
+    function removeAppliance(index) {
+      appliances.splice(index, 1);
       render();
-      alert('Settings updated!');
     }
-    function render() {
+
+    function getStatus() {
       const limit = parseFloat(document.getElementById('uLimit').value) || 350;
       const rate = parseFloat(document.getElementById('uRate').value) || 0.30;
-      let dTotal = 0;
-      const tbody = document.getElementById('appTable');
-      tbody.innerHTML = '';
-      appliances.forEach((a, i) => {
-        const d = (a.watts * a.hours) / 1000;
-        const m = d * 30;
-        dTotal += d;
+      let totDaily = 0;
+
+      appliances.forEach(a => {
+        totDaily += (a.watts * a.hours) / 1000;
+      });
+
+      const totMonthly = totDaily * 30;
+      const totBill = totMonthly * rate;
+
+      let statusText = 'NORMAL (Within Monthly Limit)';
+      let alertClass = 'alert ok';
+      if (totMonthly > limit) {
