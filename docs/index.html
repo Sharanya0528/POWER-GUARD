@@ -145,3 +145,10 @@
     function saveRecord() {
       const { m, bill, status } = getStats();
       records.push({ date: new Date().toLocaleDateString(), count: apps.length, m: m.toFixed(2), bill: bill.toFixed(2), status });
+      $('repTable').innerHTML = records.map(r => `<tr><td>${r.date}</td><td>${r.count}</td><td>${r.m} kWh</td><td>AED ${r.bill}</td><td>${r.status}</td></tr>`).join('');
+    }
+    function saveSettings() { $('userBanner').textContent = 'Welcome, ' + ($('uName').value.trim() || 'Homeowner'); render(); alert('Settings saved!'); }
+    render();
+  </script>
+</body>
+</html>
